@@ -91,7 +91,7 @@ if submit_button:
             "Customer rating (Out of 5)": customer_rating
         }
 
-        api_url = 'http://127.0.0.1:5000/predict'
+        api_url = 'https://food-allergy-predictor.onrender.com'
 
         try:
             response = requests.post(api_url, json=user_input)
