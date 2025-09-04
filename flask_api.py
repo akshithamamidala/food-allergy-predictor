@@ -1,16 +1,20 @@
 from flask import Flask, request, jsonify
 import joblib, pickle
 import pandas as pd
+import os
 
 # Initialize Flask app:
 app = Flask(__name__)
 
 # Load encoder & model
-with open("../Model/leave_one_out_encoder.pkl", "rb") as file:
-    loaded_encoder = pickle.load(file)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Load encoder
+with open(os.path.join(BASE_DIR, "leave_one_out_encoder.pkl"), "rb") as file:
+    encoder = pickle.load(file)
 
-with open("../Model/random_forest_model.pkl", "rb") as file:
-    loaded_model = pickle.load(file)
+# Load model
+with open(os.path.join(BASE_DIR, "random_forest_model.pkl"), "rb") as file:
+    model = pickle.load(file)
 
 
 @app.route('/')
